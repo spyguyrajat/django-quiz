@@ -4,6 +4,7 @@ services:
     env: python
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    postDeployCommand: python manage.py migrate --noinput
     startCommand: gunicorn quiz_project.wsgi
     envVars:
       - key: SECRET_KEY
@@ -12,6 +13,13 @@ services:
         value: "False"
       - key: ALLOWED_HOSTS
         value: "onrender.com,127.0.0.1,localhost"
+      # Optional one-time superuser creation on first deploy (then remove these)
+      # - key: DJANGO_SUPERUSER_USERNAME
+      #   value: admin
+      # - key: DJANGO_SUPERUSER_EMAIL
+      #   value: admin@example.com
+      # - key: DJANGO_SUPERUSER_PASSWORD
+      #   value: change-me
     autoDeploy: true
     healthCheckPath: /q/
     headers:
