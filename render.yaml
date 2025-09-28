@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: django-quiz
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn quiz_project.wsgi
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "onrender.com,127.0.0.1,localhost"
+    autoDeploy: true
+    healthCheckPath: /q/
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
